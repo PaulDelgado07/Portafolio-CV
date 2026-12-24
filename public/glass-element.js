@@ -51,7 +51,7 @@ class GlassElement extends HTMLElement {
         try {
             testElement.style.backdropFilter = 'url(#test)';
             return testElement.style.backdropFilter.includes('url');
-        } catch (e) {
+        } catch {
             return false;
         }
     }

@@ -1,20 +1,6 @@
 import { useEffect } from 'react'
-import { BlossomCarousel } from '@blossom-carousel/react'
 import { SpeedInsights } from '@vercel/speed-insights/react'
 import bgCurves from './assets/bg-curves.svg';
-import pythonLogo from './assets/python_logo.png'
-import javaLogo from './assets/java_logo.png'
-import reactlogo from './assets/react_logo.png'
-import dockerLogo from './assets/docker_icon.png'
-import githubLogo from './assets/github_logo.png'
-import postgresLogo from './assets/postgres_logo.png'
-import apacheLogo from './assets/apache_logo.png'
-import mysqlLogo from './assets/mySQL_logo.png'
-import mongoLogo from './assets/mongo_logo.png'
-import ApacheLogo from './assets/Apache.png'
-import htmlLogo from './assets/html.png'
-import cssLogo from './assets/css.png'
-import javaSLogo from './assets/JavaScript.png'
 
 function App() {
   useEffect(() => {
@@ -44,7 +30,7 @@ function App() {
     <div className="relative z-10 w-full">
 
     {/* NAVBAR */}
-      <header className="p-6 flex justify-between items-center sticky top-0 z-50 relative overflow-hidden"
+      <header className="p-6 flex justify-between items-center sticky top-0 z-50 overflow-hidden"
         style={{
           background: "rgba(255,255,255,0.04)",
           backdropFilter: "blur(28px)",
@@ -83,7 +69,7 @@ function App() {
 
         {/* Nav */}
         <nav
-          className="hidden md:flex space-x-1 text-sm items-center relative overflow-hidden"
+          className="flex space-x-1 text-sm items-center relative overflow-hidden"
           style={{
             background: "rgba(255,255,255,0.06)",
             backdropFilter: "blur(24px)",
@@ -102,84 +88,18 @@ function App() {
           <span className="pointer-events-none absolute inset-0"
             style={{ background: "linear-gradient(135deg,rgba(255,255,255,0.08) 0%,transparent 50%)", borderRadius: "100px" }} />
 
-          <a href="#SobreMi"
-            className="relative z-10 transition-all duration-300 hover:text-white rounded-full"
-            style={{
-              color: "rgba(255,255,255,0.6)",
-              textDecoration: "none",
-              padding: "6px 16px",
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.color = "#fff";
-              e.currentTarget.style.background = "rgba(255,255,255,0.1)";
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.color = "rgba(255,255,255,0.6)";
-              e.currentTarget.style.background = "transparent";
-            }}
-          >
-            Sobre Mi
-          </a>
-
-          <a href="#Proyectos"
-            className="relative z-10 transition-all duration-300 hover:text-white rounded-full"
-            style={{
-              color: "rgba(255,255,255,0.6)",
-              textDecoration: "none",
-              padding: "6px 16px",
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.color = "#fff";
-              e.currentTarget.style.background = "rgba(255,255,255,0.1)";
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.color = "rgba(255,255,255,0.6)";
-              e.currentTarget.style.background = "transparent";
-            }}
-          >
-            Proyectos
-          </a>
-
-          <a href="#experiencia"
-            className="relative z-10 transition-all duration-300 hover:text-white rounded-full"
-            style={{
-              color: "rgba(255,255,255,0.6)",
-              textDecoration: "none",
-              padding: "6px 16px",
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.color = "#fff";
-              e.currentTarget.style.background = "rgba(255,255,255,0.1)";
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.color = "rgba(255,255,255,0.6)";
-              e.currentTarget.style.background = "transparent";
-            }}
-          >
-            Experiencia
-          </a>
-
-          <a href="#habilidades"
-            className="relative z-10 transition-all duration-300 hover:text-white rounded-full"
-            style={{
-              color: "rgba(255,255,255,0.6)",
-              textDecoration: "none",
-              padding: "6px 16px",
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.color = "#fff";
-              e.currentTarget.style.background = "rgba(255,255,255,0.1)";
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.color = "rgba(255,255,255,0.6)";
-              e.currentTarget.style.background = "transparent";
-            }}
-          >
-            Habilidades
-          </a>
-
-          {/* Botón Descargar CV — sin tocar href ni download */}
-          <a href="/paul_delgado_CV.pdf" download="CV_Paul_Delgado.pdf"
+          {[
+            ['SobreMi', 'Sobre mí'],
+            ['experiencia', 'Experiencia'],
+            ['Proyectos', 'Proyectos'],
+            ['habilidades', 'Habilidades'],
+            ['contacto', 'Contacto'],
+          ].map(([id, label]) => (
+            <a key={id} href={`#${id}`} className="hidden lg:block relative rounded-full px-4 py-2 text-slate-300 hover:bg-white/10 hover:text-white transition">
+              {label}
+            </a>
+          ))}
+          <a href="/paul_delgado_CV.pdf?v=202612" download="Paul_Delgado_CV.pdf"
             className="relative overflow-hidden inline-flex items-center gap-2 transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
             style={{
               padding: "8px 18px",
@@ -224,16 +144,16 @@ function App() {
       
       <main>
         {/* HERO SECTION */}
-        <section className="py-20 px-10 max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-10">
-          <div className="md:w-1/2">
+        <section className="py-16 md:py-24 px-6 md:px-10 max-w-6xl mx-auto grid lg:grid-cols-2 items-center gap-12">
+          <div>
             <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 shadow-lg shadow-white/5 mb-4 transition-all duration-300 hover:bg-white/15 hover:border-white/30">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
               </span>
-              <span className="text-xs font-medium text-whrite -400 uppercase tracking-wider">Disponible para proyectos</span>
+              <span className="text-xs font-medium text-blue-100 uppercase tracking-wider">Disponible para proyectos</span>
             </div>
-            <h2 className="text-5xl font-extrabold mb-4 leading-tight">
+            <h2 className="text-4xl sm:text-5xl font-extrabold mb-4 leading-tight">
               Paúl David{" "}
               <span
                 style={{
@@ -247,9 +167,9 @@ function App() {
               </span>   
             </h2>
             <p className="text-slate-300 text-lg leading-relaxed">
-              Estudiante de Ciencia de Datos y Desarrollo. Apasionado por crear soluciones útiles que unan tecnología, visión analítica y diseño.
+              Estudio Ciencias de Datos e Inteligencia Artificial en Guayaquil, Ecuador. Desarrollo aplicaciones web y trabajo con datos, desde la ingesta hasta el despliegue de modelos en AWS.
             </p>
-            <div className="mt-8 flex gap-4">
+            <div className="mt-8 flex flex-wrap gap-4">
             
             {/* BOTON PROYECTO */}
             <a href="#Proyectos"
@@ -314,97 +234,103 @@ function App() {
             </a>
             </div>
           </div>
-        </section>
-
-        <div className="max-w-10xl mx-auto px-10">
-          <div className="h-px w-full bg-gradient-to-r from-transparent via-slate-700 to-transparent opacity-50"></div>
-        </div>
-
-        {/* SOBRE MÍ */}
-        <section id="SobreMi" className="py-20 px-6 md:px-10 max-w-6xl mx-auto">
-          <div className="flex flex-col md:flex-row gap-12">
-            <div className="md:w-1/4">
-              <div className="flex items-center gap-3">
-                <div className="h-[2px] w-8 bg-blue-500"></div>
-                {/* text-slate-200: Un blanco suave, ideal para el título */}
-                <h2 className="text-sm font-bold text-slate-200 uppercase tracking-[0.3em]">Sobre Mí</h2>
-              </div>
-              {/* text-slate-400: Un tono más apagado y elegante para la cita en cursiva */}
-              <p className="mt-6 text-slate-400 italic text-sm leading-relaxed">
-                "Transformando datos en estrategias, y código en experiencias."
+          <aside id="SobreMi" className="scroll-mt-32 glass-card p-6 sm:p-8">
+            <h2 className="text-xs font-bold uppercase tracking-widest text-blue-300">Sobre mí</h2>
+            <h3 className="mt-4 text-xl font-bold">Universidad de Guayaquil</h3>
+            <p className="mt-1 text-slate-200">Ingeniería en Ciencias de Datos e Inteligencia Artificial</p>
+            <p className="mt-2 text-sm text-blue-200">2023 – actualidad · 7.º de 8 semestres</p>
+            <div className="mt-6 border-t border-white/15 pt-5">
+              <h3 className="font-semibold">Formación práctica en AWS</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                He trabajado con arquitecturas lakehouse, flujos de datos en tiempo real, bases de datos y servicios sin servidor. También he practicado MLOps e IA generativa.
               </p>
             </div>
-            <div className="md:w-3/4">
-              {/* text-slate-300: Un gris claro intermedio, perfecto para leer párrafos largos sin encandilar */}
-              <p className="text-slate-300 leading-relaxed">
-                Soy apasionado de la intersección entre la ciencia de datos y el desarrollo de software como estudiante de Ciencias de Datos e Inteligencia Artificial, mi enfoque se centra en transformar datos complejos en soluciones tecnológicas accionables, especializándome en Ingeniería de Datos y Optimización mediante algoritmos avanzados. Me enfoco en construir sistemas que no solo analicen el pasado, sino que optimicen el futuro. Mi objetivo es aprender, construir y mejorar continuamente en cada línea de código y cada modelo que desarrollo.
-              </p>
-            </div>
-          </div>
+          </aside>
         </section>
 
-        <div className="max-w-10xl mx-auto px-10">
-          <div className="h-px w-full bg-gradient-to-r from-transparent via-slate-700 to-transparent opacity-50"></div>
-        </div>
+        <section id="experiencia" className="py-12 px-6 md:px-10 max-w-6xl mx-auto">
+          <h2 className="text-3xl font-bold">Experiencia preprofesional</h2>
+          <div className="h-1 w-20 bg-blue-600 mt-2 mb-10 rounded-full" />
+          <article className="grid md:grid-cols-3 gap-6 glass-card p-6 sm:p-8">
+            <div>
+              <h3 className="text-2xl font-bold">Fundación Kabod</h3>
+              <p className="mt-2 text-blue-200">Practicante de desarrollo de software</p>
+              <p className="mt-3 text-sm text-slate-300">12 oct. – 16 dic. de 2026</p>
+              <a
+                href="https://www.kabodfundacion.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-6 inline-flex min-h-11 items-center gap-3 rounded-full border border-blue-200/30 bg-gradient-to-br from-blue-200/20 to-blue-500/10 px-5 py-2 text-sm font-semibold text-blue-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_4px_16px_rgba(0,0,0,0.15)] backdrop-blur-xl transition-colors hover:border-blue-200/60 hover:bg-blue-400/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-200"
+              >
+                Visitar sitio web
+                <span className="sr-only">de Fundación Kabod (abre en otra pestaña)</span>
+                <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5">
+                  <path d="M5 19 19 5M6 5h13v13" />
+                </svg>
+              </a>
+            </div>
+            <div className="md:col-span-2">
+              <h4 className="text-lg font-semibold">Sistema de gestión de entregas alimentarias</h4>
+              <p className="mt-2 text-slate-200 leading-relaxed">
+                Desarrollé una aplicación con React, Vite, Supabase y PostgreSQL para registrar las entregas de alimentos y generar informes en PDF para el Banco de Alimentos.
+              </p>
+              <ul className="mt-4 list-disc pl-5 marker:text-blue-400 space-y-2 text-sm leading-relaxed text-slate-300">
+                <li>Implementé la autenticación, los roles de usuario y las políticas de seguridad por fila (RLS).</li>
+                <li>Escribí consultas y funciones SQL y mejoré la interfaz de usuario.</li>
+                <li>Gestioné el despliegue, configuré el dominio kabodfundacion.org y entregué el código y la base de datos a la fundación.</li>
+              </ul>
+            </div>
+          </article>
+        </section>
 
         {/* PROYECTOS */}
         <section id="Proyectos" className="py-20 px-6 md:px-10 max-w-6xl mx-auto">
           <div className="mb-12">
-            <h2 className="text-3xl font-bold text-white">Proyectos Destacados</h2>
+            <h2 className="text-3xl font-bold text-white">Proyectos académicos</h2>
             <div className="h-1 w-20 bg-blue-600 mt-2 rounded-full"></div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
 
-            {/* PROYECTO 3: CHURN PROJECT */}
-            <div className="relative group p-8 rounded-3xl overflow-hidden transition-all duration-500 hover:-translate-y-1"
-              style={{
-                background: "rgba(255,255,255,0.04)",
-                backdropFilter: "blur(32px)",
-                WebkitBackdropFilter: "blur(32px)",
-                border: "1px solid rgba(255,255,255,0.09)",
-                boxShadow: `
-                  0 8px 40px rgba(0,0,0,0.3),
-                  0 1px 0 rgba(255,255,255,0.12) inset,
-                  0 -1px 0 rgba(255,255,255,0.03) inset,
-                  1px 0 0 rgba(255,255,255,0.05) inset,
-                  -1px 0 0 rgba(255,255,255,0.05) inset
-                `,
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.background = "rgba(255,255,255,0.08)";
-                e.currentTarget.style.borderColor = "rgba(255,255,255,0.16)";
-                e.currentTarget.style.boxShadow = `
-                  0 24px 64px rgba(0,0,0,0.4),
-                  0 1px 0 rgba(255,255,255,0.22) inset,
-                  0 -1px 0 rgba(255,255,255,0.05) inset,
-                  1px 0 0 rgba(255,255,255,0.08) inset,
-                  -1px 0 0 rgba(255,255,255,0.08) inset
-                `;
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.background = "rgba(255,255,255,0.04)";
-                e.currentTarget.style.borderColor = "rgba(255,255,255,0.09)";
-                e.currentTarget.style.boxShadow = `
-                  0 8px 40px rgba(0,0,0,0.3),
-                  0 1px 0 rgba(255,255,255,0.12) inset,
-                  0 -1px 0 rgba(255,255,255,0.03) inset,
-                  1px 0 0 rgba(255,255,255,0.05) inset,
-                  -1px 0 0 rgba(255,255,255,0.05) inset
-                `;
-              }}
-            >
-              {/* Línea de luz superior */}
-              <span className="pointer-events-none absolute top-0 left-0 right-0 h-px"
-                style={{ background: "linear-gradient(90deg,transparent,rgba(255,255,255,0.55),transparent)" }} />
-
-              {/* Reflejo diagonal principal */}
-              <span className="pointer-events-none absolute inset-0"
-                style={{ background: "linear-gradient(135deg,rgba(255,255,255,0.07) 0%,transparent 45%)", borderRadius: "24px" }} />
-
-              {/* Destello esquina inferior derecha */}
-              <span className="pointer-events-none absolute -bottom-8 -right-8 w-40 h-40"
-                style={{ background: "radial-gradient(circle,rgba(255,255,255,0.06) 0%,transparent 70%)" }} />
-
+            {[
+              {
+                area: 'MLOps en AWS',
+                icon: 'M6 18a5 5 0 1 1 1-10 6 6 0 0 1 11 2 4 4 0 0 1 0 8h-1 M12 21V11m-4 4 4-4 4 4',
+                title: 'Modelo de clasificación en SageMaker',
+                description: 'Desplegué un modelo de clasificación en Amazon SageMaker con una imagen de contenedor almacenada en ECR. Configuré la captura de datos y el escalado automático.',
+              },
+              {
+                area: 'Ingeniería de datos en AWS',
+                icon: 'M4 5a8 3 0 1 0 16 0 8 3 0 1 0-16 0v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0',
+                title: '50.000 registros de ventas en PostgreSQL',
+                description: 'Usé Python y Amazon S3 para la ingesta de datos. Cargué los registros en PostgreSQL con Amazon RDS y comparé esta solución con DynamoDB.',
+              },
+              {
+                area: 'Big data',
+                icon: 'M2 7q2.5-3 5 0t5 0 5 0 5 0M2 12q2.5-3 5 0t5 0 5 0 5 0M2 17q2.5-3 5 0t5 0 5 0 5 0',
+                title: 'Procesamiento de temperaturas oceánicas',
+                description: 'Configuré un entorno en Docker que integra Apache Kafka, Spark y Hadoop para procesar datos climáticos de temperatura del océano.',
+              },
+              {
+                area: 'DevOps',
+                icon: 'M12 12C8 5 2 5 2 12s6 7 10 0 10-7 10 0-6 7-10 0',
+                title: 'Despliegue Blue/Green',
+                description: 'Preparé dos entornos con Django, Nginx y Redis para alternar entre versiones de la aplicación. Configuré el monitoreo con Prometheus y Grafana.',
+              },
+            ].map(({ area, icon, title, description }) => (
+              <article key={title} className="glass-card group p-8">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="p-2 bg-blue-500/10 rounded-lg">
+                    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d={icon} />
+                    </svg>
+                  </div>
+                  <span className="text-xs font-bold text-blue-400 uppercase tracking-widest">{area}</span>
+                </div>
+                <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-blue-400 transition">{title}</h3>
+                <p className="text-slate-300 text-sm leading-relaxed">{description}</p>
+              </article>
+            ))}
+            <div className="glass-card group p-8">
               <div className="flex items-center gap-3 mb-6 relative z-10">
                 <div className="p-2 bg-blue-500/10 rounded-lg">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white">
@@ -419,8 +345,7 @@ function App() {
 
               <h3 className="text-2xl font-bold text-white mb-3 group-hover:text-blue-400 transition relative z-10">Predicción de Deserción Estudiantil</h3>
               <p className="text-slate-300 text-sm leading-relaxed mb-6 relative z-10">
-                Este proyecto tiene como objetivo desarrollar un modelo de aprendizaje automático capaz de predecir el riesgo de deserción estudiantil, utilizando variables académicas como el promedio general, la asistencia, el número de materias reprobadas y el número de repeticiones de asignaturas.
-                    El sistema permite entrenar un modelo predictivo y posteriormente utilizarlo en una aplicación interactiva desarrollada con Streamlit.
+                Seguí la metodología CRISP-DM y entrené un modelo Random Forest para estimar el riesgo de deserción a partir de las calificaciones, la asistencia y las materias reprobadas o repetidas. Creé una aplicación en Streamlit para explorar los resultados.
               </p>
 
               <div className="flex items-center gap-6 relative z-10">
@@ -428,60 +353,11 @@ function App() {
                   Ver GitHub
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
                 </a>
-                <a href="/Informe_proyecto.pdf" className="text-sm font-semibold text-slate-500 hover:text-white transition relative z-10">Carpeta del proyecto</a>
+                <a href="/Informe_proyecto.pdf" className="text-sm font-semibold text-blue-200 hover:text-white transition relative z-10">Ver informe (PDF)</a>
               </div>
             </div>
 
-            <div className="relative group p-8 rounded-3xl overflow-hidden transition-all duration-500 hover:-translate-y-1"
-              style={{
-                background: "rgba(255,255,255,0.04)",
-                backdropFilter: "blur(32px)",
-                WebkitBackdropFilter: "blur(32px)",
-                border: "1px solid rgba(255,255,255,0.09)",
-                boxShadow: `
-                  0 8px 40px rgba(0,0,0,0.3),
-                  0 1px 0 rgba(255,255,255,0.12) inset,
-                  0 -1px 0 rgba(255,255,255,0.03) inset,
-                  1px 0 0 rgba(255,255,255,0.05) inset,
-                  -1px 0 0 rgba(255,255,255,0.05) inset
-                `,
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.background = "rgba(255,255,255,0.08)";
-                e.currentTarget.style.borderColor = "rgba(255,255,255,0.16)";
-                e.currentTarget.style.boxShadow = `
-                  0 24px 64px rgba(0,0,0,0.4),
-                  0 1px 0 rgba(255,255,255,0.22) inset,
-                  0 -1px 0 rgba(255,255,255,0.05) inset,
-                  1px 0 0 rgba(255,255,255,0.08) inset,
-                  -1px 0 0 rgba(255,255,255,0.08) inset
-                `;
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.background = "rgba(255,255,255,0.04)";
-                e.currentTarget.style.borderColor = "rgba(255,255,255,0.09)";
-                e.currentTarget.style.boxShadow = `
-                  0 8px 40px rgba(0,0,0,0.3),
-                  0 1px 0 rgba(255,255,255,0.12) inset,
-                  0 -1px 0 rgba(255,255,255,0.03) inset,
-                  1px 0 0 rgba(255,255,255,0.05) inset,
-                  -1px 0 0 rgba(255,255,255,0.05) inset
-                `;
-              }}
-            >
-              {/* Línea de luz superior */}
-              <span className="pointer-events-none absolute top-0 left-0 right-0 h-px"
-                style={{ background: "linear-gradient(90deg,transparent,rgba(255,255,255,0.55),transparent)" }} />
-
-              {/* Reflejo diagonal principal */}
-              <span className="pointer-events-none absolute inset-0"
-                style={{ background: "linear-gradient(135deg,rgba(255,255,255,0.07) 0%,transparent 45%)", borderRadius: "24px" }} />
-
-              {/* Destello esquina inferior derecha */}
-              <span className="pointer-events-none absolute -bottom-8 -right-8 w-40 h-40"
-                style={{ background: "radial-gradient(circle,rgba(255,255,255,0.06) 0%,transparent 70%)" }} />
-
-              {/* ── TODO LO DE ABAJO SIN TOCAR ── */}
+            <div className="glass-card group p-8">
               <div className="flex items-center gap-3 mb-6 relative z-10">
                 <div className="p-2 bg-blue-500/20 rounded-lg backdrop-blur-md">
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -523,191 +399,51 @@ function App() {
 
         {/* EXPERIENCIA (TIMELINE) */}
         {/* SECCIÓN EXPERIENCIAS Y CHARLAS */}
-        <section id="experiencia" className="py-20 px-6 md:px-10 max-w-4xl mx-auto">
-          <div className="mb-16">
-            <h2 className="text-3xl font-bold text-white tracking-tight">Experiencias y Charlas</h2>
-            <div className="h-1 w-16 bg-blue-600 mt-2 rounded-full"></div>
+        <section id="charlas" className="py-20 px-6 md:px-10 max-w-4xl mx-auto">
+          <div className="mb-12">
+            <h2 className="text-3xl font-bold text-white tracking-tight">Charlas y formación complementaria</h2>
+            <div className="h-1 w-16 bg-slate-400 mt-2 rounded-full" />
           </div>
-
-          <div className="relative border-l-2 border-white/10 ml-4"
-            style={{ borderImage: "linear-gradient(180deg,transparent,rgba(255,255,255,0.15) 10%,rgba(255,255,255,0.15) 90%,transparent) 1" }}>
-
-            {/* ITEM 1: FLISOL */}
-            <div className="mb-12 ml-8 relative group">
-              <div className="absolute -left-[41px] top-1.5 h-5 w-5 rounded-full bg-[#0b1223] border-2 border-blue-500 group-hover:bg-blue-500 group-hover:shadow-[0_0_15px_rgba(59,130,246,0.8)] transition-all duration-300"></div>
-              <div
-                className="p-6 rounded-2xl overflow-hidden relative transition-all duration-500"
-                style={{
-                  background: "rgba(255,255,255,0.04)",
-                  backdropFilter: "blur(24px)",
-                  WebkitBackdropFilter: "blur(24px)",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                  boxShadow: "0 4px 24px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.14)",
-                }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.borderColor = "rgba(59,130,246,0.25)";
-                  e.currentTarget.style.boxShadow = "0 12px 40px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.18)";
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
-                  e.currentTarget.style.boxShadow = "0 4px 24px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.14)";
-                }}
-              >
-                <span className="pointer-events-none absolute top-0 left-0 right-0 h-px"
-                  style={{ background: "linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent)" }} />
-                <span className="pointer-events-none absolute inset-0"
-                  style={{ background: "linear-gradient(135deg,rgba(255,255,255,0.06) 0%,transparent 50%)", borderRadius: "16px" }} />
-                <div className="mb-2 relative z-10">
-                  <span className="text-xs font-bold text-blue-500 uppercase tracking-widest bg-blue-500/10 px-2 py-1 rounded">Ponente</span>
-                </div>
-                <h3 className="text-xl font-bold text-white mt-1 group-hover:text-blue-400 transition-colors relative z-10">Charla FLISOL – Universidad Católica del Ecuador</h3>
-                <p className="text-slate-300 font-medium mt-1 relative z-10">Automatización CI/CD con Git</p>
-                <p className="text-slate-400 mt-2 text-sm leading-relaxed relative z-10">Comparativa entre plataformas libres y propietarias. Analicé flujos de automatización, despliegue continuo y herramientas modernas de integración.</p>
-              </div>
-            </div>
-
-            {/* ITEM 2: IA */}
-            <div className="mb-12 ml-8 relative group">
-              <div className="absolute -left-[41px] top-1.5 h-5 w-5 rounded-full bg-[#0b1223] border-2 border-purple-600 group-hover:bg-purple-600 group-hover:shadow-[0_0_15px_rgba(168,85,247,0.8)] transition-all duration-300"></div>
-              <div
-                className="p-6 rounded-2xl overflow-hidden relative transition-all duration-500"
-                style={{
-                  background: "rgba(255,255,255,0.04)",
-                  backdropFilter: "blur(24px)",
-                  WebkitBackdropFilter: "blur(24px)",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                  boxShadow: "0 4px 24px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.14)",
-                }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.borderColor = "rgba(168,85,247,0.25)";
-                  e.currentTarget.style.boxShadow = "0 12px 40px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.18)";
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
-                  e.currentTarget.style.boxShadow = "0 4px 24px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.14)";
-                }}
-              >
-                <span className="pointer-events-none absolute top-0 left-0 right-0 h-px"
-                  style={{ background: "linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent)" }} />
-                <span className="pointer-events-none absolute inset-0"
-                  style={{ background: "linear-gradient(135deg,rgba(255,255,255,0.06) 0%,transparent 50%)", borderRadius: "16px" }} />
-                <div className="mb-2 relative z-10">
-                  <span className="text-xs font-bold text-purple-400 uppercase tracking-widest bg-purple-500/10 px-2 py-1 rounded">Investigación</span>
-                </div>
-                <h3 className="text-xl font-bold text-white mt-1 group-hover:text-purple-400 transition-colors relative z-10">Construcción de arquitecturas escalables de IA</h3>
-                <p className="text-slate-400 mt-2 text-sm leading-relaxed font-light relative z-10">
-                  Uso de <span className="text-purple-400 font-medium">LangGraph</span> para implementar agentes de IA modulares, escalables y con manejo avanzado de estados.
-                </p>
-              </div>
-            </div>
-
-            {/* ITEM 3: NEOVIM */}
-            <div className="mb-12 ml-8 relative group">
-              <div className="absolute -left-[41px] top-1.5 h-5 w-5 rounded-full bg-[#0b1223] border-2 border-orange-600 group-hover:bg-orange-500 group-hover:shadow-[0_0_15px_rgba(249,115,22,0.8)] transition-all duration-300"></div>
-              <div
-                className="p-6 rounded-2xl overflow-hidden relative transition-all duration-500"
-                style={{
-                  background: "rgba(255,255,255,0.04)",
-                  backdropFilter: "blur(24px)",
-                  WebkitBackdropFilter: "blur(24px)",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                  boxShadow: "0 4px 24px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.14)",
-                }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.borderColor = "rgba(249,115,22,0.25)";
-                  e.currentTarget.style.boxShadow = "0 12px 40px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.18)";
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
-                  e.currentTarget.style.boxShadow = "0 4px 24px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.14)";
-                }}
-              >
-                <span className="pointer-events-none absolute top-0 left-0 right-0 h-px"
-                  style={{ background: "linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent)" }} />
-                <span className="pointer-events-none absolute inset-0"
-                  style={{ background: "linear-gradient(135deg,rgba(255,255,255,0.06) 0%,transparent 50%)", borderRadius: "16px" }} />
-                <div className="mb-2 relative z-10">
-                  <span className="text-xs font-bold text-orange-400 uppercase tracking-widest bg-orange-500/10 px-2 py-1 rounded">Productividad</span>
-                </div>
-                <h3 className="text-xl font-bold text-white mt-1 group-hover:text-orange-400 transition-colors relative z-10">Configuración blazingly fast con Neovim</h3>
-                <p className="text-slate-400 mt-2 text-sm leading-relaxed relative z-10">
-                  Configuración de entornos ultra rápidos para desarrollo, optimización con plugins, <span className="text-orange-300/80">LSPs</span> y flujos automatizados.
-                </p>
-              </div>
-            </div>
-
-            {/* ITEM 4: TALLERISTA */}
-            <div className="mb-12 ml-8 relative group">
-              <div className="absolute -left-[41px] top-1.5 h-5 w-5 rounded-full bg-[#0b1223] border-2 border-blue-500 group-hover:bg-blue-500 group-hover:shadow-[0_0_15px_rgba(59,130,246,0.8)] transition-all duration-300"></div>
-              <div
-                className="p-6 rounded-2xl overflow-hidden relative transition-all duration-500"
-                style={{
-                  background: "rgba(255,255,255,0.04)",
-                  backdropFilter: "blur(24px)",
-                  WebkitBackdropFilter: "blur(24px)",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                  boxShadow: "0 4px 24px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.14)",
-                }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.borderColor = "rgba(59,130,246,0.25)";
-                  e.currentTarget.style.boxShadow = "0 12px 40px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.18)";
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
-                  e.currentTarget.style.boxShadow = "0 4px 24px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.14)";
-                }}
-              >
-                <span className="pointer-events-none absolute top-0 left-0 right-0 h-px"
-                  style={{ background: "linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent)" }} />
-                <span className="pointer-events-none absolute inset-0"
-                  style={{ background: "linear-gradient(135deg,rgba(255,255,255,0.06) 0%,transparent 50%)", borderRadius: "16px" }} />
-                <div className="mb-2 relative z-10">
-                  <span className="text-xs font-bold text-blue-500 uppercase tracking-widest bg-blue-500/10 px-2 py-1 rounded">Tallerista</span>
-                </div>
-                <h3 className="text-xl font-bold text-white mt-1 group-hover:text-blue-400 transition-colors relative z-10">Análisis de datos de diagrama gráfico</h3>
-                <p className="text-slate-400 mt-2 text-sm leading-relaxed relative z-10">
-                  Aprendizaje Automático para predecir temperatura corporal como variable de sistemas de climatización eficientes.
-                  <span className="block mt-2 text-slate-500 italic">Variables: edad, peso, altura, temperatura ambiente, humedad, foto, fecha y hora.</span>
-                </p>
-              </div>
-            </div>
-
-            {/* ITEM 5: REDES */}
-            <div className="mb-6 ml-8 relative group">
-              <div className="absolute -left-[41px] top-1.5 h-5 w-5 rounded-full bg-[#0b1223] border-2 border-emerald-500 group-hover:bg-emerald-500 group-hover:shadow-[0_0_15px_rgba(16,185,129,0.8)] transition-all duration-300"></div>
-              <div
-                className="p-6 rounded-2xl overflow-hidden relative transition-all duration-500"
-                style={{
-                  background: "rgba(255,255,255,0.04)",
-                  backdropFilter: "blur(24px)",
-                  WebkitBackdropFilter: "blur(24px)",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                  boxShadow: "0 4px 24px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.14)",
-                }}
-                onMouseEnter={e => {
-                  e.currentTarget.style.borderColor = "rgba(16,185,129,0.25)";
-                  e.currentTarget.style.boxShadow = "0 12px 40px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.18)";
-                }}
-                onMouseLeave={e => {
-                  e.currentTarget.style.borderColor = "rgba(255,255,255,0.08)";
-                  e.currentTarget.style.boxShadow = "0 4px 24px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.14)";
-                }}
-              >
-                <span className="pointer-events-none absolute top-0 left-0 right-0 h-px"
-                  style={{ background: "linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent)" }} />
-                <span className="pointer-events-none absolute inset-0"
-                  style={{ background: "linear-gradient(135deg,rgba(255,255,255,0.06) 0%,transparent 50%)", borderRadius: "16px" }} />
-                <div className="mb-2 relative z-10">
-                  <span className="text-xs font-bold text-emerald-500 uppercase tracking-widest bg-emerald-500/10 px-2 py-1 rounded">Infraestructura</span>
-                </div>
-                <h3 className="text-xl font-bold text-white mt-1 group-hover:text-emerald-400 transition-colors relative z-10">Habilidades técnicas complementarias</h3>
-                <p className="text-slate-400 mt-2 text-sm leading-relaxed relative z-10">
-                  Manipulación y armado de conectores <span className="text-slate-200">RJ45</span> con estándares <span className="text-slate-200">T568A / T568B</span> para redes estructuradas.
-                </p>
-              </div>
-            </div>
-
-          </div>
+          <ol className="ml-1 sm:ml-3 border-l border-slate-400/30 space-y-8">
+            {[
+              {
+                category: 'Ponente',
+                title: 'Charla FLISOL – Universidad Católica del Ecuador',
+                subtitle: 'Automatización CI/CD con Git',
+                description: 'Comparativa entre plataformas libres y propietarias. Analicé flujos de automatización, despliegue continuo y herramientas modernas de integración.',
+              },
+              {
+                category: 'Investigación',
+                title: 'Construcción de arquitecturas escalables de IA',
+                description: 'Uso de LangGraph para implementar agentes de IA modulares, escalables y con manejo avanzado de estados.',
+              },
+              {
+                category: 'Productividad',
+                title: 'Configuración blazingly fast con Neovim',
+                description: 'Configuración de entornos ultra rápidos para desarrollo, optimización con plugins, LSPs y flujos automatizados.',
+              },
+              {
+                category: 'Tallerista',
+                title: 'Análisis de datos de diagrama gráfico',
+                description: 'Aprendizaje Automático para predecir temperatura corporal como variable de sistemas de climatización eficientes. Variables: edad, peso, altura, temperatura ambiente, humedad, foto, fecha y hora.',
+              },
+              {
+                category: 'Infraestructura',
+                title: 'Habilidades técnicas complementarias',
+                description: 'Manipulación y armado de conectores RJ45 con estándares T568A / T568B para redes estructuradas.',
+              },
+            ].map(({ category, title, subtitle, description }) => (
+              <li key={title} className="group relative pl-5 sm:pl-9">
+                <span aria-hidden="true" className="absolute -left-px top-8 size-3 -translate-x-1/2 rounded-full border-2 border-slate-400 bg-slate-900 transition-colors group-hover:bg-slate-300" />
+                <article className="glass-card p-6 sm:p-7">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-slate-300">{category}</p>
+                  <h3 className="mt-2 text-xl font-semibold text-slate-50">{title}</h3>
+                  {subtitle && <p className="mt-1 font-medium text-slate-200">{subtitle}</p>}
+                  <p className="mt-2 text-sm leading-relaxed text-slate-300">{description}</p>
+                </article>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <div className="max-w-10xl mx-auto px-10">
@@ -717,53 +453,69 @@ function App() {
         {/* SECCIÓN HABILIDADES TÉCNICAS */}
         <section id="habilidades" className="py-20 px-6 md:px-10 max-w-6xl mx-auto overflow-visible">
           <div className="mb-16 text-center">
-            <h2 className="text-3xl font-bold text-white tracking-tight">Habilidades Técnicas</h2>
+            <h2 className="text-3xl font-bold text-white tracking-tight">Habilidades técnicas</h2>
             <div className="h-1 w-20 bg-blue-600 mt-2 mx-auto rounded-full"></div>
-            <p className="text-slate-300 mt-4">Especialización en el ciclo completo de datos y desarrollo moderno.</p>
           </div>
-
-          <BlossomCarousel className="hide-scrollbar" style={{ display: 'flex', flexDirection: 'row', overflowX: 'auto', overflowY: 'visible', gap: '2rem', padding: '2rem 1rem', marginLeft: '-10rem', marginRight: '-10rem', paddingLeft: '10rem', paddingRight: '10rem' }}>
-
+          <dl className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { name: 'Python', image: pythonLogo },
-              { name: 'Java', image: javaLogo },
-              { name: 'GitHub', image: githubLogo },
-              { name: 'HTML', image: htmlLogo},
-              { name: 'CSS', image: cssLogo},
-              { name: 'JavaScript', image: javaSLogo},
-              { name: 'React', image : reactlogo },
-              { name: 'PostgreSQL', image: postgresLogo },
-              { name: 'Docker', image: dockerLogo },
-              { name: 'Hadoop', image: apacheLogo },
-              { name: 'MySQL', image: mysqlLogo },
-              { name: 'MongoDB', image: mongoLogo },
-              { name: 'Apache', image: ApacheLogo },
-
-            ].map((tech) => (
-              <div
-                key={tech.name}
-                className="relative flex flex-col items-center justify-center transition-all duration-500 hover:-translate-y-1"
-                style={{
-                  minWidth: '200px',
-                  height: '260px',
-                  borderRadius: '50%',
-                  background: "rgba(255,255,255,0.06)",
-                  backdropFilter: "blur(28px)",
-                  WebkitBackdropFilter: "blur(28px)",
-                  border: "1px solid rgba(255,255,255,0.13)",
-                  boxShadow: `0 8px 40px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.28)`,
-                }}
-              >
-                {tech.image ? (
-                  <img src={tech.image} alt={tech.name} style={{ width: '64px', height: '64px', objectFit: 'contain' }} />
-                ) : (
-                  <span style={{ fontSize: '64px' }}>{tech.emoji}</span>
-                )}
-                <h3 className="text-xl font-bold text-white mt-4">{tech.name}</h3>
+              ['Programación', 'Python, SQL, JavaScript y Java'],
+              ['Datos e IA', 'Pandas, NumPy, scikit-learn, OpenCV, procesamiento del lenguaje natural (PLN) y Streamlit'],
+              ['Desarrollo web', 'React, Vite, Node.js, Express y APIs REST'],
+              ['Bases de datos', 'PostgreSQL, Supabase, MongoDB y DynamoDB'],
+              ['AWS y big data', 'S3, Lambda, SageMaker, Glue, RDS, Bedrock, Spark, Kafka y Hadoop'],
+              ['DevOps', 'Git, GitHub, Docker, Vercel, Prometheus y Grafana'],
+            ].map(([category, skills]) => (
+              <div key={category} className="glass-card p-6">
+                <dt className="font-semibold text-blue-200">{category}</dt>
+                <dd className="mt-2 text-sm text-slate-300 leading-relaxed">{skills}</dd>
               </div>
             ))}
+          </dl>
+        </section>
 
-          </BlossomCarousel>
+        <div className="max-w-10xl mx-auto px-10">
+          <div className="h-px w-full bg-gradient-to-r from-transparent via-slate-700 to-transparent opacity-50"></div>
+        </div>
+
+        <section id="insignias" className="px-4 sm:px-10 py-20 max-w-6xl mx-auto">
+          <div className="mb-10 text-center">
+            <h2 className="text-3xl font-bold tracking-tight">Insignias de AWS</h2>
+            <div className="h-1 w-20 bg-blue-600 mt-2 mx-auto rounded-full" />
+          </div>
+          <div className="mx-auto grid max-w-4xl grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-10 sm:gap-y-12">
+            {[
+              ['76a912a7-cfc0-4675-9e6d-ffe009314400', 'AWS Serverless Demonstrated'],
+              ['810c15f5-e5a7-445e-9ce8-b88692090beb', 'AWS Application Networking Demonstrated'],
+              ['21f404ea-4ec9-4f6a-9c5e-b7760175299d', 'AWS Incident Response Demonstrated'],
+              ['3822e934-310a-44db-88f6-089d30223d07', 'AWS Data Streaming Demonstrated'],
+              ['b44eb5d9-f12d-429d-a42d-c8132d36026a', 'AWS Data Lakehouse Demonstrated'],
+              ['aa26947d-c22f-4bfd-9123-ef8bc16700e6', 'AWS Databases for Agentic AI Demonstrated'],
+            ].map(([id, name]) => (
+              <a
+                key={id}
+                href={`https://www.credly.com/badges/${id}/public_url`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col items-center gap-3 text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-300"
+              >
+                <img
+                  src={`/credly/${id}.png`}
+                  alt=""
+                  width="600"
+                  height="600"
+                  loading="lazy"
+                  className="w-36 max-w-full sm:w-44 h-auto drop-shadow-lg motion-safe:transition-transform motion-safe:group-hover:scale-105"
+                />
+                <div className="flex flex-1 flex-col gap-2">
+                  <h3 lang="en" className="text-sm sm:text-lg font-semibold text-balance">{name}</h3>
+                  <span className="mt-auto text-xs sm:text-sm font-medium text-violet-200 group-hover:text-white">
+                    Ver en Credly <span aria-hidden="true">↗</span>
+                    <span className="sr-only"> (abre en otra pestaña)</span>
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
         </section>
 
         <div className="max-w-10xl mx-auto px-10">
@@ -774,12 +526,12 @@ function App() {
         <section id="contacto" className="py-20 px-6 md:px-10 max-w-4xl mx-auto text-center">
           <div className="mb-10">
             <h2 className="text-3xl font-bold text-white tracking-tight">¿Tienes un proyecto en mente?</h2>
-            <p className="text-slate-300 mt-4 text-lg">Estoy abierto a nuevas oportunidades y colaboraciones en Ciencia de Datos o Desarrollo.</p>
+            <p className="text-slate-300 mt-4 text-lg">Busco oportunidades en ingeniería de datos, aprendizaje automático y desarrollo de software.</p>
           </div>
 
           {/* Tarjeta Glassmorphism de Contacto */}
           <div
-            className="relative inline-flex flex-col items-center gap-6 p-10 rounded-[2.5rem] overflow-hidden transition-all duration-500 hover:-translate-y-1 cursor-default group mx-auto"
+            className="relative inline-flex flex-col items-center gap-6 max-w-full p-5 sm:p-10 rounded-[2.5rem] overflow-hidden transition-all duration-500 hover:-translate-y-1 cursor-default group mx-auto"
             style={{
               background: "rgba(255,255,255,0.06)",
               backdropFilter: "blur(28px)",
@@ -845,13 +597,9 @@ function App() {
               </a>
             </div>
 
-            {/* Badge de disponibilidad */}
-            <div className="relative z-10 flex gap-4 mt-2">
-              <div className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[10px] font-bold text-emerald-400 uppercase tracking-widest">
-                <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
-                Respuesta inmediata
-              </div>
-            </div>
+            <a className="relative text-sm sm:text-base break-all text-blue-200 hover:underline" href="mailto:pauldaviddv19@gmail.com">
+              pauldaviddv19@gmail.com
+            </a>
           </div>
         </section>
 
@@ -917,7 +665,7 @@ function App() {
             </span>
           </div>
           <p className="text-slate-200 text-xs">
-            © 2024 Paul David Delgado Vergara.
+            © {new Date().getFullYear()} Paúl David Delgado Vergara.
           </p>
           <p className="text-slate-400 text-[10px] mt-1 italic">
             "Cualquier dato puede ser una historia esperando ser contada."
@@ -942,28 +690,6 @@ function App() {
             GitHub
           </a>
 
-          <a
-            href="https://linkedin.com/in/tu-usuario"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-slate-300 hover:text-[#0077b5] transition-all duration-300 flex items-center gap-2 text-sm hover:scale-105"
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 48 48"
-              className="w-5 h-5"
-            >
-              <path
-                fill="currentColor"
-                d="M42,37c0,2.762-2.238,5-5,5H11c-2.761,0-5-2.238-5-5V11c0-2.762,2.239-5,5-5h26c2.762,0,5,2.238,5,5V37z"
-              />
-              <path
-                fill="white"
-                d="M12 19H17V36H12zM14.485 17h-.028C12.965 17 12 15.888 12 14.499 12 13.08 12.995 12 14.514 12c1.521 0 2.458 1.08 2.486 2.499C17 15.887 16.035 17 14.485 17zM36 36h-5v-9.099c0-2.198-1.225-3.698-3.192-3.698-1.501 0-2.313 1.012-2.707 1.99C24.957 25.543 25 26.511 25 27v9h-5V19h5v2.616C25.721 20.5 26.85 19 29.738 19c3.578 0 6.261 2.25 6.261 7.274L36 36z"
-              />
-            </svg>
-            LinkedIn
-          </a>
         </div>
       </footer>
       <SpeedInsights />

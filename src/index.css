@@ -119,3 +119,41 @@ section {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
+/* Tarjetas de cristal: línea de luz, reflejo diagonal y destello inferior. */
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid rgb(255 255 255 / 9%);
+  background:
+    linear-gradient(90deg, transparent, rgb(255 255 255 / 55%), transparent) top / 100% 1px no-repeat,
+    linear-gradient(135deg, rgb(255 255 255 / 7%), transparent 45%),
+    radial-gradient(circle, rgb(255 255 255 / 6%), transparent 70%) right -2rem bottom -2rem / 10rem 10rem no-repeat,
+    rgb(255 255 255 / 4%);
+  -webkit-backdrop-filter: blur(32px);
+  backdrop-filter: blur(32px);
+  box-shadow:
+    0 8px 40px rgb(0 0 0 / 30%),
+    inset 0 1px rgb(255 255 255 / 12%),
+    inset 0 -1px rgb(255 255 255 / 3%),
+    inset 1px 0 rgb(255 255 255 / 5%),
+    inset -1px 0 rgb(255 255 255 / 5%);
+  transition: background-color 500ms, border-color 500ms, box-shadow 500ms, translate 500ms;
+}
+
+.glass-card:is(:hover, :focus-within) {
+  background-color: rgb(255 255 255 / 8%);
+  border-color: rgb(255 255 255 / 16%);
+  box-shadow:
+    0 24px 64px rgb(0 0 0 / 40%),
+    inset 0 1px rgb(255 255 255 / 22%),
+    inset 0 -1px rgb(255 255 255 / 5%),
+    inset 1px 0 rgb(255 255 255 / 8%),
+    inset -1px 0 rgb(255 255 255 / 8%);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .glass-card:hover {
+    translate: 0 -0.25rem;
+  }
+}
