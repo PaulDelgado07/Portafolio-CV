@@ -272,15 +272,21 @@ function App() {
             <div className="md:col-span-2">
               <h4 className="text-lg font-semibold">Sistema de gestión de entregas alimentarias</h4>
               <p className="mt-2 text-slate-200 leading-relaxed">
-                Desarrollé una aplicación con React, Vite, Supabase y PostgreSQL para registrar las entregas de alimentos y generar informes en PDF para el Banco de Alimentos.
+                En poco más de nueve semanas, desarrollé y puse en línea una aplicación para que la fundación pudiera registrar entregas de alimentos y generar informes en PDF para el Banco de Alimentos.
               </p>
               <ul className="mt-4 list-disc pl-5 marker:text-blue-400 space-y-2 text-sm leading-relaxed text-slate-300">
                 <li>Implementé la autenticación, los roles de usuario y las políticas de seguridad por fila (RLS).</li>
-                <li>Escribí consultas y funciones SQL y mejoré la interfaz de usuario.</li>
+                <li>Construí la interfaz con React y Vite y escribí consultas y funciones SQL en PostgreSQL con Supabase.</li>
                 <li>Gestioné el despliegue, configuré el dominio kabodfundacion.org y entregué el código y la base de datos a la fundación.</li>
               </ul>
             </div>
           </article>
+          <div className="mt-8 border-l-2 border-blue-300/50 pl-5 sm:pl-7">
+            <h3 className="text-lg font-semibold text-blue-100">Cómo trabajo con IA</h3>
+            <p className="mt-2 max-w-3xl text-slate-300 leading-relaxed">
+              Trabajo de forma eficiente con distintos modelos de IA en herramientas como Codex y Antigravity. Divido cada tarea en pasos concretos y doy al modelo el contexto del proyecto para obtener propuestas que pueda comparar y probar. Así dedico menos tiempo a tareas repetitivas y más a resolver problemas, revisar el código y validar que la solución cumpla los requisitos.
+            </p>
+          </div>
         </section>
 
         {/* PROYECTOS */}
@@ -458,7 +464,7 @@ function App() {
           </div>
           <dl className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              ['Programación', 'Python, SQL, JavaScript y Java'],
+              ['Programación', 'Python, SQL, JavaScript y Java. Desarrollo asistido por IA con Codex y Antigravity.'],
               ['Datos e IA', 'Pandas, NumPy, scikit-learn, OpenCV, procesamiento del lenguaje natural (PLN) y Streamlit'],
               ['Desarrollo web', 'React, Vite, Node.js, Express y APIs REST'],
               ['Bases de datos', 'PostgreSQL, Supabase, MongoDB y DynamoDB'],
